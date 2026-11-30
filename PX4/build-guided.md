@@ -40,10 +40,12 @@ barometer does not start.
 ## 4. Build
 
 ```bash
-make saolah743_h743
+make saolah743_h743          # multicopter
+make saolah743_h743_vtol     # VTOL
+make saolah743_h743_plane    # fixed-wing
 ```
 
-One firmware covers every board: the DPS310 driver handles both the DPS310
+Each variant covers every board: the DPS310 driver handles both the DPS310
 and the DPS368 barometer (same register map and Product ID), and the IMU
 (BMI088 or BMI270) is detected at boot.
 

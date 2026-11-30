@@ -25,15 +25,18 @@ Each release contains:
 | `*.px4` | Board **already has** the PX4 bootloader — update through QGroundControl |
 | `saolah743_h743_bootloader.bin` | Flash the bootloader on its own |
 
-Release `PX4-v0.0.3` comes in two variants, depending on the barometer fitted to the board:
+Pick the archive by vehicle type (from release `PX4-v0.0.5`):
 
-- `default` → **DPS310** barometer
-- `dps368` → **DPS368** barometer
+| Archive | Vehicle | Build target | Flash used |
+|---|---|---|---|
+| `px4.zip` | Multicopter | `saolah743_h743` | 89 % |
+| `px4-vtol.zip` | VTOL (standard, tiltrotor, tailsitter) | `saolah743_h743_vtol` | 96 % |
+| `px4-plane.zip` | Fixed-wing | `saolah743_h743_plane` | 88 % |
 
-The current source builds a **single** firmware, `saolah743_h743_default`,
-that works with both barometers: the DPS368 has the same register map and
-Product ID as the DPS310, so the PX4 DPS310 driver handles both. The separate
-`dps368` driver and build variant have been removed.
+File names carry the variant: `saolah743_h743_<default|vtol|plane>*`.
+
+Each firmware works with both barometers: the DPS368 has the same register map
+and Product ID as the DPS310, so the PX4 DPS310 driver handles both.
 
 The IMU **does not need to be chosen** — the firmware detects BMI088/BMI270 at boot, so the same firmware works on 1-IMU and 2-IMU boards.
 
