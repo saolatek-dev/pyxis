@@ -68,6 +68,7 @@ git apply "$PYXIS/Ardupilot/patches/upstream-changes.patch"
 Tools/scripts/build_bootloaders.py Saolah743   # -> Tools/bootloaders/Saolah743_bl.bin
 ./waf configure --board Saolah743
 ./waf copter                                    # -> build/Saolah743/bin/
+./waf plane                                     # ArduPlane, including QuadPlane (VTOL)
 ```
 
 Build instructions in detail: [build-guided.md](build-guided.md).
@@ -95,6 +96,32 @@ Verify a download with `md5sum <file>` and compare against the table.
 `arducopter_with_bl.bin` is not produced by waf: it is
 `arducopter_with_bl.hex` converted to a flat binary from `0x08000000`,
 padding gaps with `0xFF`.
+
+### ArduPlane
+
+The same release also carries `Saolah743-ArduPlane-4.7.0-stable.zip`, added
+on 2026-11-30. It was built with `./waf plane` from the same upstream commit,
+board files and patch (no board file changed since `31973c7`), using GCC
+10.2.1 from the `ardupilot/ardupilot-dev-chibios` image. Its three
+`AP_Bootloader` files are byte-identical to those in the Copter archive.
+
+```
+MD5                               Bytes     File
+6b3ae2831146832fa67ca7dce63992a3  4872677   Saolah743-ArduPlane-4.7.0-stable.zip
+b87ad62bd1a6406370a4b384b527a7eb    18173   AP_Bootloader.apj
+989ad5008760ded3dce8a6efbab04aed    19556   AP_Bootloader.bin
+b6f20f687847130f6980341c0c591de4    53816   AP_Bootloader.hex
+532f4ac603e32b2c0d519853a3ccba86  1366873   arduplane.apj
+96cda9912c20069ad726c7789cc82fe7  1523608   arduplane.bin
+3012ae512ea9ffd10a660c73a7101299  1654680   arduplane_with_bl.bin
+5b42e47046bbf2fdf023ddb974b4bf26  4550804   arduplane_with_bl.hex
+```
+
+As with Copter, `arduplane_with_bl.bin` is `arduplane_with_bl.hex` converted
+to a flat binary from `0x08000000`, padding gaps with `0xFF`.
+
+> [!WARNING]
+> The ArduPlane build has not been tested on hardware or flown.
 
 ## License
 
