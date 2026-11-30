@@ -10,20 +10,16 @@
 2. Download the file you need from the table below. If the release only provides a zip, extract it first.
 3. Optional: check the download with `md5sum <file>` and compare with the table in [SOURCE.md](SOURCE.md).
 
-### Choose the variant: which barometer is on your board?
+### Choose the archive: what are you flying?
 
-| Barometer | Files to use |
-|---|---|
-| **DPS310** | `saolah743_h743_default_*` |
-| **DPS368** (current boards) | `saolah743_h743_dps368_*` |
+| Vehicle | Archive | `<variant>` in file names |
+|---|---|---|
+| Multicopter | `px4.zip` | `default` |
+| VTOL | `px4-vtol.zip` | `vtol` |
+| Fixed-wing | `px4-plane.zip` | `plane` |
 
-The IMU does not matter. Both variants detect BMI088 and BMI270 automatically.
-
-> [!NOTE]
-> The two variants apply to release `PX4-v0.0.3`. Firmware built from the
-> current source ([build-guided.md](build-guided.md)) is a single
-> `saolah743_h743_default` file that works with both barometers, and drives
-> the RGB LED with the correct (active-high) polarity.
+Every archive works with both the DPS310 and DPS368 barometer, and detects
+BMI088 and BMI270 automatically. Save your parameters before changing variant.
 
 ### Choose the file: what is on your board now?
 
@@ -107,7 +103,7 @@ Disconnect the probe afterwards (see Troubleshooting).
 2. Vehicle Setup → **Firmware**.
 3. Plug in the board over USB (no BOOT button).
 4. In the dialog, tick **Advanced settings** → choose **Custom firmware file...** → **OK**.
-5. Select `saolah743_h743_default.px4` (or `saolah743_h743_dps368.px4`).
+5. Select `saolah743_h743_<variant>.px4`.
 6. Wait until QGC reports that the upgrade is complete. The board reboots by itself.
 
 > QGroundControl **cannot flash the bootloader**. It only writes the firmware through the bootloader already on the board. A new board must go through section 3 once.
@@ -177,6 +173,5 @@ broken.
 that only means *the bytes were written*. It does not confirm that the firmware
 boots. Reflash with STM32CubeProgrammer before suspecting the firmware.
 
-**Barometer not detected** (release `PX4-v0.0.3`): you flashed the wrong
-variant. Check which part is fitted (DPS310 or DPS368) and flash the matching
-file, or build the current source, which supports both.
+**Barometer not detected** with release `PX4-v0.0.3`: that release has a
+separate file per barometer. Use `PX4-v0.0.5` or newer.
