@@ -34,6 +34,11 @@ Apply `PX4/patches/upstream-changes.patch`, which touches 1 file:
 The build variants are `default.px4board` plus an overlay: `vtol.px4board`
 enables the fixed-wing, VTOL and airspeed modules; `plane.px4board` enables
 the fixed-wing and airspeed modules and disables the multicopter ones.
+`rover.px4board` enables the Ackermann, differential and mecanum rover modules
+and the RoboClaw driver, and disables the multicopter, fixed-wing and VTOL
+ones. `uuv.px4board` is upstream's `boards/px4/fmu-v6x/uuv.px4board` (UUV
+attitude and position control, everything else off) plus the MS5837 depth
+sensor driver.
 
 The DPS368 barometer uses the same DPS310 driver (identical register map and
 Product ID), so there is no separate DPS368 driver or build variant.
@@ -53,6 +58,8 @@ git apply "$PYXIS/PX4/patches/upstream-changes.patch"
 make saolah743_h743            # multicopter firmware (DPS310 and DPS368)
 make saolah743_h743_vtol       # VTOL firmware
 make saolah743_h743_plane      # fixed-wing firmware
+make saolah743_h743_rover      # rover firmware
+make saolah743_h743_uuv        # underwater vehicle firmware
 make saolah743_h743_bootloader # bootloader
 ```
 
@@ -70,19 +77,23 @@ arm-none-eabi-objcopy -I binary -O ihex --change-addresses 0x08000000 \
 
 ## Checksums of the release files
 
-Release [`PX4-v0.0.5`](../../../releases/tag/PX4-v0.0.5), built 2026-11-30 with
-`arm-none-eabi-gcc` 13.2.1. It has three archives. `px4.zip` (multicopter) is
-the same file as in `PX4-v0.0.4`; its source differs from this release only by
-the two added variant files.
+Release [`PX4-v0.0.6`](../../../releases/tag/PX4-v0.0.6) has five archives.
+`px4-rover.zip` and `px4-uuv.zip` were built 2026-12-04 with
+`arm-none-eabi-gcc` 13.2.1. `px4.zip`, `px4-vtol.zip` and `px4-plane.zip` are
+the same files as in `PX4-v0.0.5` (built 2026-11-30; `px4.zip` is also the
+file from `PX4-v0.0.4`): their source differs from this release only by the
+added variant files.
 
 ```
 MD5                               Bytes     File
 fb6b71deac9c62b9c94133128315d3a0  20793354   px4.zip
 b3acaed81d82a3cf85712a55ec3a07ff  22614411   px4-vtol.zip
 840ec8408f2cfc45e23ad0285bb51f7b  19925599   px4-plane.zip
+c4ebb78734abe0550bd255669a7d9000  19692254   px4-rover.zip
+c90c5df93b6578988b4295cce07da231  18514613   px4-uuv.zip
 ```
 
-All three archives carry the same bootloader and `LICENSE`:
+All five archives carry the same bootloader and `LICENSE`:
 
 ```
 MD5                               Bytes     File
@@ -120,6 +131,28 @@ a741da6b40bbe79e8827c934b2ebdc77   1741360   saolah743_h743_plane_factory.bin
 8c98d2255523e4c81db09b59dead7f13   1535722   saolah743_h743_plane.px4
 7396063aa454e2c6ac0368b142880765   1610288   saolah743_h743_plane.bin
 bedf85d78327e05df48d75d338aee769  36878308   saolah743_h743_plane.elf
+```
+
+### Rover (`px4-rover.zip`)
+
+```
+MD5                               Bytes     File
+6a7b1d5c663dfa44bb4d3dd3c0328781   1697264   saolah743_h743_rover_factory.bin
+3d043f0b471223f4fbed6d641110400e   4774031   saolah743_h743_rover_factory.hex
+b3ba42e4046cf91f2f805d8413d98fc8   1472350   saolah743_h743_rover.px4
+17f055c9d6871cca23c4b0c8246961f1   1566192   saolah743_h743_rover.bin
+fa544794ecbc07437d18b90810fef18c  36646976   saolah743_h743_rover.elf
+```
+
+### Underwater vehicle (`px4-uuv.zip`)
+
+```
+MD5                               Bytes     File
+3b3b35564d529cd5ce1109901fb804cf   1647732   saolah743_h743_uuv_factory.bin
+91dfd0d8b1f2c5b4eae88b955447948c   4634732   saolah743_h743_uuv_factory.hex
+abf20a2c4c012b67420706693c6267cf   1435430   saolah743_h743_uuv.px4
+c49ad0632029c42fec544e12ec416c3e   1516660   saolah743_h743_uuv.bin
+b90f8153e53b338191f2110bcfcdeae1  34363032   saolah743_h743_uuv.elf
 ```
 
 After downloading, run `md5sum <file>` and compare.

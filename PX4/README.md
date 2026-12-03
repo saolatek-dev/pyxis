@@ -25,15 +25,23 @@ Each release contains:
 | `*.px4` | Board **already has** the PX4 bootloader — update through QGroundControl |
 | `saolah743_h743_bootloader.bin` | Flash the bootloader on its own |
 
-Pick the archive by vehicle type (from release `PX4-v0.0.5`):
+Pick the archive by vehicle type (from release `PX4-v0.0.6`; rover and
+underwater vehicle are new in that release):
 
 | Archive | Vehicle | Build target | Flash used |
 |---|---|---|---|
 | `px4.zip` | Multicopter | `saolah743_h743` | 89 % |
 | `px4-vtol.zip` | VTOL (standard, tiltrotor, tailsitter) | `saolah743_h743_vtol` | 96 % |
 | `px4-plane.zip` | Fixed-wing | `saolah743_h743_plane` | 88 % |
+| `px4-rover.zip` | Rover (Ackermann, differential, mecanum) | `saolah743_h743_rover` | 85 % |
+| `px4-uuv.zip` | Underwater vehicle | `saolah743_h743_uuv` | 83 % |
 
-File names carry the variant: `saolah743_h743_<default|vtol|plane>*`.
+File names carry the variant: `saolah743_h743_<default|vtol|plane|rover|uuv>*`.
+
+The board has no depth sensor. The `uuv` firmware includes the MS5837 driver
+(for example the Blue Robotics Bar30) for a sensor on the external I2C bus;
+PX4 does not start it by itself, so add `ms5837 -X start` to
+`/etc/extras.txt` on the microSD card.
 
 Each firmware works with both barometers: the DPS368 has the same register map
 and Product ID as the DPS310, so the PX4 DPS310 driver handles both.

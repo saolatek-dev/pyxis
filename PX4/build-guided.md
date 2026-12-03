@@ -43,6 +43,8 @@ barometer does not start.
 make saolah743_h743          # multicopter
 make saolah743_h743_vtol     # VTOL
 make saolah743_h743_plane    # fixed-wing
+make saolah743_h743_rover    # rover
+make saolah743_h743_uuv      # underwater vehicle
 ```
 
 Each variant covers every board: the DPS310 driver handles both the DPS310

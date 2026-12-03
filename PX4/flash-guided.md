@@ -17,6 +17,8 @@
 | Multicopter | `px4.zip` | `default` |
 | VTOL | `px4-vtol.zip` | `vtol` |
 | Fixed-wing | `px4-plane.zip` | `plane` |
+| Rover | `px4-rover.zip` | `rover` |
+| Underwater vehicle | `px4-uuv.zip` | `uuv` |
 
 Every archive works with both the DPS310 and DPS368 barometer, and detects
 BMI088 and BMI270 automatically. Save your parameters before changing variant.
