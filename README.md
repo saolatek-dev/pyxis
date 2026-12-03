@@ -25,7 +25,7 @@ In firmware sources and build commands the board is identified as
 
 | Firmware | Provided | Build system |
 | --- | --- | --- |
-| ArduPilot (ArduCopter) | Hardware definition and bootloader patch | waf |
+| ArduPilot (Copter, Plane, Rover, Sub) | Hardware definition and bootloader patch | waf |
 | INAV | Target source and driver patch | CMake |
 | Betaflight | Board config and driver patch | make |
 | PX4 | Board port and DPS310 driver patch | CMake |
@@ -72,10 +72,10 @@ below. It includes everything the board needs to boot.
 
 | Firmware | File for a new board | Variant to check | Flashing guide |
 | --- | --- | --- | --- |
-| ArduPilot | `arducopter_with_bl.bin` / `.hex` | None from release `v0.0.4` (DPS310 and DPS368 use the same driver) | [Flash](Ardupilot/boot-firmware-guided.md) |
+| ArduPilot | `arducopter_with_bl.bin` / `.hex` | By vehicle: `arducopter`, `arduplane`, `ardurover` or `ardusub` (one archive each) | [Flash](Ardupilot/boot-firmware-guided.md) |
 | Betaflight | `betaflight_*_SAOLAH743_BMI270.hex` / `.dfu` or `betaflight_*_SAOLAH743.hex` / `.dfu` | `SAOLAH743_BMI270` = BMI270 only, `SAOLAH743` = BMI088 + BMI270 | [Flash](BetaFlight/flash-guided.md) |
 | INAV | `inav_*_SAOLA_H743.hex` | None (BMI088/BMI270 detected at boot; DPS368 read by the DPS310 driver) | [Flash](Inav/Build-guided.md#5-flash) |
-| PX4 | `saolah743_h743_<variant>_factory.hex` / `.bin` | By vehicle: `default` (multicopter), `vtol` or `plane` | [Flash](PX4/flash-guided.md) |
+| PX4 | `saolah743_h743_<variant>_factory.hex` / `.bin` | By vehicle: `default` (multicopter), `vtol`, `plane`, `rover` or `uuv` | [Flash](PX4/flash-guided.md) |
 
 Use `.hex` with a graphical tool (Configurator, STM32CubeProgrammer), and
 `.bin` / `.dfu` with `dfu-util`. `dfu-util` cannot read `.hex` files.

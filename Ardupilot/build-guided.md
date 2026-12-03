@@ -89,6 +89,11 @@ and the firmware still builds, but `waf` prints
 ./waf copter
 ```
 
+For another vehicle, replace `./waf copter` with `./waf plane` (ArduPlane,
+including QuadPlane), `./waf rover` (ArduRover, also boats) or `./waf sub`
+(ArduSub). The file names below then start with `arduplane`, `ardurover` or
+`ardusub` instead of `arducopter`.
+
 Output in `build/Saolah743/bin/`:
 
 | File | Use |

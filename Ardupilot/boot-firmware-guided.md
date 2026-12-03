@@ -19,6 +19,20 @@ The archive contains:
 | `arducopter.apj` | Board **already runs ArduPilot**. Update through Mission Planner or QGroundControl. |
 | `AP_Bootloader.bin`, `arducopter.bin` | Bootloader and firmware separately. Only needed for the manual method in section 4. |
 
+Other vehicles come in their own archive in the same release, with the same
+set of files. Replace `arducopter` with the name in this table in every
+command below:
+
+| Vehicle | Archive | File name prefix |
+| --- | --- | --- |
+| Multicopter | `Saolah743-4.7.0-stable.zip` | `arducopter` |
+| Plane, QuadPlane (VTOL) | `Saolah743-ArduPlane-4.7.0-stable.zip` | `arduplane` |
+| Rover, boat | `Saolah743-Rover-4.7.0-stable.zip` | `ardurover` |
+| Underwater ROV | `Saolah743-Sub-4.7.0-stable.zip` | `ardusub` |
+
+Switching a board to another vehicle erases its stored parameters. Save them
+first, and redo the accelerometer, compass and RC calibration afterwards.
+
 > [!NOTE]
 > Use release `Ardupilot-v0.0.4` or newer. It works with both the DPS310 and the
 > DPS368 barometer (same driver). `Ardupilot-v0.0.3` supports the DPS310 only.

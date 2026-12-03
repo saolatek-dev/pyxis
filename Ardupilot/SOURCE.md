@@ -69,6 +69,8 @@ Tools/scripts/build_bootloaders.py Saolah743   # -> Tools/bootloaders/Saolah743_
 ./waf configure --board Saolah743
 ./waf copter                                    # -> build/Saolah743/bin/
 ./waf plane                                     # ArduPlane, including QuadPlane (VTOL)
+./waf rover                                     # ArduRover (rovers and boats)
+./waf sub                                       # ArduSub (ROV)
 ```
 
 Build instructions in detail: [build-guided.md](build-guided.md).
@@ -122,6 +124,42 @@ to a flat binary from `0x08000000`, padding gaps with `0xFF`.
 
 > [!WARNING]
 > The ArduPlane build has not been tested on hardware or flown.
+
+### ArduRover and ArduSub
+
+The same release also carries `Saolah743-Rover-4.7.0-stable.zip` and
+`Saolah743-Sub-4.7.0-stable.zip`, added on 2026-12-04. They were built with
+`./waf rover` and `./waf sub` from the same upstream commit, board files and
+patch (no board file changed since `31973c7`), using GCC 10.2.1 from the
+`ardupilot/ardupilot-dev-chibios` image. Their three `AP_Bootloader` files are
+byte-identical to those in the Copter archive. Flash used: ArduRover
+1390708 B, ArduSub 1373136 B, of 1703936 B available to the application.
+
+```
+MD5                               Bytes     File
+a607979ab03ef9bc6c00adcb6d4dcad9  4484105   Saolah743-Rover-4.7.0-stable.zip
+9c462d8a62b8c1cf02702d34c26b5f58  1255861   ardurover.apj
+d1b08a54aebafc8545b80dd8b6114655  1390716   ardurover.bin
+5307729534ffda624e1d1ef6dc2d093a  1521788   ardurover_with_bl.bin
+06fafca5221b9fbe63e35b3cd64021f5  4185316   ardurover_with_bl.hex
+
+cc99ff36a09c1f9cc808f06e47ec872e  4405195   Saolah743-Sub-4.7.0-stable.zip
+ba4125e7ebab481bd7ad4fa3857414ea  1233745   ardusub.apj
+f5be3e6be507f8c65fe975ff34e1fec3  1373140   ardusub.bin
+fe4933f6e38d1800410396b40af5701a  1504212   ardusub_with_bl.bin
+23d39fc3541ebb92daa6ebfd1056ba98  4136972   ardusub_with_bl.hex
+```
+
+`AP_Bootloader.*` in both archives: same MD5 as in the Copter table above.
+As with Copter, each `*_with_bl.bin` is the matching `*_with_bl.hex` converted
+to a flat binary from `0x08000000`, padding gaps with `0xFF`.
+
+The board has no depth sensor. ArduSub needs an external one (MS5837, for
+example the Blue Robotics Bar30, or a Keller LD) on the external I2C bus
+(I2C1); ArduSub probes for both on that bus at boot.
+
+> [!WARNING]
+> The ArduRover and ArduSub builds have not been tested on hardware.
 
 ## License
 
